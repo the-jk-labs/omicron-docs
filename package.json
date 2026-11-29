@@ -28,10 +28,10 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@tailwindcss/vite": "4.3.5",
-    "greenly": "1.2.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "greenly": "1.4.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "pagefind": "1.6.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
