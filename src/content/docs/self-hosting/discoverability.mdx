@@ -67,10 +67,20 @@ tag, or list it is the newest thing that page lists.
 ## robots.txt
 
 Generated from the indexing switch — never a file you edit. When indexing is on
-it allows crawling, points at the sitemap, and disallows the paths that should
-never be indexed: `/compose`, `/posts/manage`, `/drafts`, `/dashboard`,
-`/settings`, `/admin`, `/api/`, `/search`, `/notifications`,
-`/follow-requests`, and the sign-in and setup screens.
+it allows crawling, points at the sitemap, and disallows the paths crawlers
+should not spend fetches on: `/drafts`, `/posts/manage`, `/dashboard`,
+`/settings`, `/api/`, `/search`, `/notifications`, `/follow-requests`,
+`/verify-email`, `/reset-password`, `/forgot-password`, and `/setup`.
+
+`/login`, `/register`, `/compose`, and `/admin` are deliberately **not**
+disallowed in `robots.txt`. `/login` and `/register` are linked site-wide from
+the navigation and emit `noindex, nofollow`; `/compose` (the navigation's
+"Write" link) and `/admin` redirect anonymous requests (`302`) to `/login` and
+carry `X-Robots-Tag: noindex, nofollow` in the response headers. Blocking them
+in `robots.txt` stops crawlers from reading that directive and causes engines to
+keep the blocked URLs indexed without a snippet. When the scraper shield is on,
+Anubis still challenges generic browsers on all four paths while allowing
+verified search crawlers through.
 
 `/search` is disallowed deliberately. Every distinct `?q=` is a distinct URL, so
 one discovered search link lets a crawler generate them without end, each
@@ -80,7 +90,7 @@ Public reading lists are **not** disallowed — a robots.txt path is a prefix, a
 blocking `/lists` would take `/lists/<public-list>` with it.
 
 For the same reason two paths under `/api/` are explicitly **allowed** back,
-ahead of the `/api/` disallow:
+immediately after the `/api/` disallow:
 
 | Path            | What it serves                                         |
 | --------------- | ------------------------------------------------------ |
@@ -159,6 +169,15 @@ Handled automatically, with nothing to configure:
   for a post with no picture at all — a card drawn from its title. Always an
   absolute URL, and always served to crawlers as JPEG: several of them, WhatsApp
   among them, quietly show nothing for a WebP.
+- **`noindex, nofollow` on private, write-side, and auth routes.** `/compose`,
+  `/drafts`, `/posts/manage`, `/dashboard`, `/settings`, `/admin`, `/search`,
+  `/notifications`, `/follow-requests`, `/login`, `/register`, `/setup`,
+  `/verify-email`, `/reset-password`, `/forgot-password`, `/undo-email-change`,
+  and `/oauth` (plus their subpaths) send `X-Robots-Tag: noindex, nofollow` in
+  the HTTP response headers alongside the HTML `<meta>` tag. Carrying the
+  directive in the header ensures anonymous `302` redirects (such as `/compose`
+  and `/admin` redirecting to `/login`) tell crawlers not to index them without
+  rendering a page.
 - **`noindex` on federated posts and cached remote profiles.** Those pages
   reproduce content published on another instance. Left indexable, an instance
   that federates well would offer search engines far more copied text than
@@ -169,7 +188,10 @@ Handled automatically, with nothing to configure:
   local articles (empty, remote-only, or single-post), empty, private, or frozen
   local profiles, and empty, private, or "Read later" reading lists — also carry
   `noindex, follow` and omit structured data. Keeping `follow` lets crawlers keep
-  traversing links onward to local articles without indexing thin shells.
+  traversing links onward to local articles without indexing thin shells. Tags
+  with no visible articles, no followers, and no active profile reference (such
+  as draft-only or orphaned tags) return `404` instead, and unreferenced tags
+  are pruned automatically during daily cache cleanup.
 
 ## When search traffic disappears
 
