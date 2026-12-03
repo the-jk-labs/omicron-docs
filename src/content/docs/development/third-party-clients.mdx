@@ -213,7 +213,11 @@ and an ISO `publishAt`. Clear `publishAt` when replacing a scheduled state.
 Editors can supply sanitized-on-write HTML without using Tiptap. Its optional
 `contentJson` field is opaque editor data; comments are plain text. Upload
 images as raw bytes with the correct image content type, not multipart data.
-Resolve root-relative media links against the connected instance.
+Resolve root-relative media links against the connected instance. To display an
+upload (`/api/uploads/<file>`) or a proxied image (`/api/media/proxy?url=…`) at
+a smaller size, append `w=<px>`: the instance returns a WebP at most that wide
+(snapped up to `64`, `128`, `256`, `384`, `640`, `960`, or `1280`), or the
+original when it is already narrower, animated, or an SVG.
 
 Treat IDs and cursors as opaque strings. Core paginated responses provide
 `items` and `nextCursor`; pass the cursor back unchanged and URL-encoded.

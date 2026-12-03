@@ -330,11 +330,21 @@ Federated equivalents, keyed by handle (`user@domain`):
 
 ## Media — `/api/uploads`
 
-| Method | Path          | Purpose                                             |
-| ------ | ------------- | --------------------------------------------------- |
-| `POST` | `/`           | Upload a file                                       |
-| `GET`  | `/:file`      | Serve an uploaded file                              |
-| `GET`  | `/og/:id.jpg` | A JPEG copy of an upload, for link-preview crawlers |
+| Method | Path          | Purpose                                                             |
+| ------ | ------------- | ------------------------------------------------------------------- |
+| `POST` | `/`           | Upload a file                                                       |
+| `GET`  | `/:file`      | Serve an uploaded file (optional `?w=<px>` for a resized WebP copy) |
+| `GET`  | `/og/:id.jpg` | A JPEG copy of an upload, for link-preview crawlers                 |
+
+Pass `?w=<px>` to `GET /api/uploads/:file` to receive a smaller, EXIF-stripped
+WebP copy (quality 80). `w` snaps up to one of seven fixed widths: `64`, `128`,
+`256`, `384`, `640`, `960`, or `1280`. The original file is served unchanged
+when `w` is omitted, invalid, or larger than `1280`; when the image is already
+that narrow, animated, or larger than `12,000` pixels on a side or `40,000,000`
+pixels total; or when the backend's 16-item resize queue is full. Upload
+variants are cached on disk under `<UPLOADS_DIR>/w/<width>/`, removed with
+their source file during upload cleanup, and excluded from automatic restic
+snapshots because they are rebuilt on demand.
 
 `/og/:id.jpg` takes the id of an existing upload — whatever its stored format —
 and returns it as a JPEG fitted inside 1200×630, generated on first request and
@@ -345,29 +355,37 @@ session.
 
 ## Remote images — `/api/media/proxy`
 
-`GET /api/media/proxy?url=<encoded-absolute-url>` is an unauthenticated image
-endpoint. The web UI uses it for remote avatars, covers, body images, and image
-previews so the remote host receives the instance's request, not the reader's.
-Stored URLs and ActivityPub payloads are unchanged.
+`GET /api/media/proxy?url=<encoded-absolute-url>` (with optional `&w=<px>`) is
+an unauthenticated image endpoint. The web UI uses it for remote avatars,
+covers, body images, and image previews so the remote host receives the
+instance's request, not the reader's. Stored URLs and ActivityPub payloads are
+unchanged.
 
 - Only public HTTPS destinations on the default port are fetched. Legacy HTTP
   URLs are upgraded to HTTPS; HTTP-only sources stop displaying.
 - PNG, JPEG, GIF, and WebP must match their declared MIME type and raster
-  signature. SVG and other active content are refused.
+  signature. Self-contained SVGs (with no scripts, event handlers, embedded
+  HTML, doctypes/entities, or external references) are proxied as-is under a
+  sandboxed `Content-Security-Policy`; active or external-referencing SVGs and
+  other active content are refused.
 - Transfers are capped at **5 MiB**, **10 seconds total**, and **3 redirects**.
   Each redirect is revalidated; DNS answers are checked and pinned to the socket.
 - The process-local cache lasts **1 hour**, with at most **64 entries / 16 MiB**.
   Concurrent misses for one URL share a fetch. There are at most **8** fetches
   globally and **2** per initial origin, per backend process.
+- Passing `&w=<px>` applies the same snapped WebP resizing (`64`–`1280` px) and
+  fallback rules as `/api/uploads/:file`; SVGs, animations, and images already
+  that narrow come back unchanged. Resized remote copies are kept in a separate
+  process-local **24 MiB / 2,048-entry** LRU cache.
 - The request limiter allows **240 requests per minute per source IP**. These
   image-proxy limits are source constants, not environment variables.
 
 A successful response contains image bytes, `Cache-Control: public, max-age=3600`,
-`X-Content-Type-Options: nosniff`, and
-`Cross-Origin-Resource-Policy: same-origin`. Visitor cookies and request headers
-are not forwarded upstream; upstream cookies are not returned. Invalid targets
-return `400`, unavailable or rejected images `404`, and exhausted request or
-concurrency budgets `429`.
+`X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: same-origin`,
+and `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`.
+Visitor cookies and request headers are not forwarded upstream; upstream cookies
+are not returned. Invalid targets return `400`, unavailable or rejected images
+`404`, and exhausted request or concurrency budgets `429`.
 
 ## Share cards — `/api/og`
 
