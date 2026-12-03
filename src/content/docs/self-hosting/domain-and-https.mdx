@@ -55,8 +55,12 @@ limits.
 
 ## Ports
 
-Let's Encrypt validates over ports **80** and **443**, so both must be reachable
-from the internet — check your host firewall and your provider's security group.
+Let's Encrypt validates over ports **80** and **443** (TCP), so both must be
+reachable from the internet — check your host firewall and your provider's
+security group. Port **443/UDP** is also published for HTTP/3 (QUIC); opening
+it is optional — if a firewall blocks UDP, browsers quietly fall back to HTTP/2.
+Caddy also compresses text, JSON, and ActivityPub responses with `zstd` and
+`gzip` at the edge.
 
 If those ports are already in use on the host you can move Omicron:
 

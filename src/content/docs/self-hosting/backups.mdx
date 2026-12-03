@@ -14,14 +14,14 @@ snapshots plus 1 weekly and pruning the rest. A snapshot is also taken each
 time the backup service starts. Snapshots are encrypted at rest
 (AES-256) with a password generated into the `secrets` volume on first boot.
 
-| What        | Default                                                        |
-| ----------- | -------------------------------------------------------------- |
-| Schedule    | Daily 02:00 UTC (`BACKUP_SCHEDULE`)                            |
-| Destination | Local `backups` volume (`BACKUP_REPOSITORY`)                   |
-| Retention   | 3 daily + 1 weekly (`BACKUP_KEEP_DAILY`, `BACKUP_KEEP_WEEKLY`) |
-| Manual      | Newest 5 kept, separately (`BACKUP_KEEP_MANUAL`)               |
-| Maintenance | Prune + check after every run (`BACKUP_MAINTENANCE_DAYS`)      |
-| Contents    | Database dump, uploads, state, secrets, Caddyfile, bot policy  |
+| What        | Default                                                                                             |
+| ----------- | --------------------------------------------------------------------------------------------------- |
+| Schedule    | Daily 02:00 UTC (`BACKUP_SCHEDULE`)                                                                 |
+| Destination | Local `backups` volume (`BACKUP_REPOSITORY`)                                                        |
+| Retention   | 3 daily + 1 weekly (`BACKUP_KEEP_DAILY`, `BACKUP_KEEP_WEEKLY`)                                      |
+| Manual      | Newest 5 kept, separately (`BACKUP_KEEP_MANUAL`)                                                    |
+| Maintenance | Prune + check after every run (`BACKUP_MAINTENANCE_DAYS`)                                           |
+| Contents    | Database dump, uploads (excluding cached `uploads/w` copies), state, secrets, Caddyfile, bot policy |
 
 ```bash
 docker compose exec backup backup-now       # run one now (e.g. before upgrading)
@@ -95,7 +95,8 @@ All state lives in named volumes; nothing important is inside a container image.
 
 `redis_data` is deliberately excluded: it holds only pending jobs and in-flight
 federation deliveries, which Redis re-drains after a restart. No durable content
-lives there.
+lives there. Automatic restic snapshots also exclude `/data/uploads/w` (resized
+WebP image copies), which are rebuilt on demand from the original uploads.
 
 <Callout type="warning" title="The pairing rule">
   `secrets/db_password` is bound to whatever `pgdata` was created with. The database and that password must always

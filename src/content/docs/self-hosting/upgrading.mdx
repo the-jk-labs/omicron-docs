@@ -91,6 +91,30 @@ git pull --ff-only
 docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
 ```
 
+## Compression, HTTP/3, and image variants (2.3.0)
+
+This release adds on-the-fly resized WebP image variants (`?w=`) excluded from
+automatic backups, `zstd`/`gzip` edge compression in `Caddyfile`, UDP 443 for
+HTTP/3 in `docker-compose.yml`, and optional `BACKUP_MAINTENANCE_DAYS` for
+off-site backup pruning and checks. There are no database migrations and no
+required environment variables.
+
+1. Run `./install.sh`. Because `Caddyfile` and `docker-compose.yml` change, the
+   installer recreates the stack automatically after taking a backup.
+2. On a **source install**, pull and recreate `caddy` and `backup` alongside
+   the application containers so the updated `Caddyfile` and Compose settings
+   take effect:
+
+   ```bash
+   git pull --ff-only
+   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build
+   docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --force-recreate caddy backup
+   ```
+
+3. Optionally allow inbound **UDP 443** on your host firewall for HTTP/3
+   (browsers stay on HTTP/2 if it is closed), and set `BACKUP_MAINTENANCE_DAYS=7`
+   if you store backups on an S3-compatible bucket.
+
 ## Two-factor sign-in and enforced sign-in limits
 
 This release adds [two-factor sign-in](/using/account/#two-factor-sign-in),
