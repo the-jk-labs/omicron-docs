@@ -32,8 +32,8 @@ importers:
         specifier: 7.4.14
         version: 7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1)
       bits-ui:
-        specifier: 2.22.0
-        version: 2.22.0(@internationalized/date@3.12.4)(svelte@5.60.0)
+        specifier: 2.24.0
+        version: 2.24.0(@internationalized/date@3.12.4)(svelte@5.60.0)
       svelte:
         specifier: 5.60.0
         version: 5.60.0
@@ -1378,8 +1378,8 @@ packages:
   bail@2.0.2:
     resolution: {integrity: sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw==}
 
-  bits-ui@2.22.0:
-    resolution: {integrity: sha512-NTQJBYKGdqd8QrnwZcOcGs90Ybt1aFe3xF+rrq7RXNAJPo01VCfTZctKQ27RVloDyb/pQhw4CvnEoce1JFZ8Mg==}
+  bits-ui@2.24.0:
+    resolution: {integrity: sha512-g5WmXDkmEogO1CpAsDAKroWi8hJDT6ornUTvctuAx/EYxShALY0p9LFCUe8cj1awx4k1Xe1pu9k4tmB/YeDrCA==}
     engines: {node: '>=20'}
     peerDependencies:
       '@internationalized/date': ^3.8.1
@@ -3570,7 +3570,7 @@ snapshots:
 
   bail@2.0.2: {}
 
-  bits-ui@2.22.0(@internationalized/date@3.12.4)(svelte@5.60.0):
+  bits-ui@2.24.0(@internationalized/date@3.12.4)(svelte@5.60.0):
     dependencies:
       '@floating-ui/core': 1.8.0
       '@floating-ui/dom': 1.8.0
