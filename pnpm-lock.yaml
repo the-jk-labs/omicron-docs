@@ -21,22 +21,22 @@ importers:
         version: 3.7.7
       '@astrojs/svelte':
         specifier: 9.1.6
-        version: 9.1.6(@types/node@24.13.4)(astro@7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(svelte@5.60.0)(typescript@6.0.3)(yaml@2.9.1)
+        version: 9.1.6(@types/node@24.13.4)(astro@7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(svelte@5.60.2)(typescript@6.0.3)(yaml@2.9.1)
       '@fontsource-variable/inter':
         specifier: 5.3.0
         version: 5.3.0
       '@vercel/analytics':
         specifier: 2.0.1
-        version: 2.0.1(svelte@5.60.0)
+        version: 2.0.1(svelte@5.60.2)
       astro:
         specifier: 7.4.14
         version: 7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1)
       bits-ui:
         specifier: 2.22.0
-        version: 2.22.0(@internationalized/date@3.12.4)(svelte@5.60.0)
+        version: 2.22.0(@internationalized/date@3.12.4)(svelte@5.60.2)
       svelte:
-        specifier: 5.60.0
-        version: 5.60.0
+        specifier: 5.60.2
+        version: 5.60.2
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -52,7 +52,7 @@ importers:
         version: 1.4.0
       oxfmt:
         specifier: 0.81.0
-        version: 0.81.0(@astrojs/compiler-rs@0.5.3)(svelte@5.60.0)
+        version: 0.81.0(@astrojs/compiler-rs@0.5.3)(svelte@5.60.2)
       oxlint:
         specifier: 1.96.0
         version: 1.96.0(oxlint-tsgolint@7.0.2009)
@@ -2061,8 +2061,8 @@ packages:
       svelte: ^3.55 || ^4.0.0-next.0 || ^4.0 || ^5.0.0-next.0
       typescript: ^4.9.4 || ^5.0.0 || ^6.0.0
 
-  svelte@5.60.0:
-    resolution: {integrity: sha512-bDTfmx+ShVS/q+spRLZ5DEHGzdOivIMlWzapnDO/SonFmL5QhRPhs6E/RsnkIyjLYwFCctXlre0uFLFUQGoKmQ==}
+  svelte@5.60.2:
+    resolution: {integrity: sha512-AlsscDbX17QNh1MV4ZO/7a8XpjDrWTDX8Wv3QjHzFATvC7NL+z/PRvu0poBAkVZe8dvpvieGBqcJio7aopkh0A==}
     engines: {node: '>=18'}
 
   svgo@4.1.0:
@@ -2639,22 +2639,22 @@ snapshots:
       sitemap: 10.0.0
       zod: 4.6.7
 
-  '@astrojs/svelte-renderer@0.1.2(svelte@5.60.0)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))':
+  '@astrojs/svelte-renderer@0.1.2(svelte@5.60.2)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/runtime': 0.1.1
-      svelte: 5.60.0
+      svelte: 5.60.2
       vitefu: 1.1.3(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - vite
 
-  '@astrojs/svelte@9.1.6(@types/node@24.13.4)(astro@7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(svelte@5.60.0)(typescript@6.0.3)(yaml@2.9.1)':
+  '@astrojs/svelte@9.1.6(@types/node@24.13.4)(astro@7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))(jiti@2.7.0)(svelte@5.60.2)(typescript@6.0.3)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.13.2
-      '@astrojs/svelte-renderer': 0.1.2(svelte@5.60.0)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
-      '@sveltejs/vite-plugin-svelte': 7.3.1(svelte@5.60.0)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
+      '@astrojs/svelte-renderer': 0.1.2(svelte@5.60.2)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
+      '@sveltejs/vite-plugin-svelte': 7.3.1(svelte@5.60.2)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
       astro: 7.4.14(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1)
-      svelte: 5.60.0
-      svelte2tsx: 0.7.63(svelte@5.60.0)(typescript@6.0.3)
+      svelte: 5.60.2
+      svelte2tsx: 0.7.63(svelte@5.60.2)(typescript@6.0.3)
       typescript: 6.0.3
       vite: 8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
@@ -3268,12 +3268,12 @@ snapshots:
     dependencies:
       acorn: 8.18.0
 
-  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.60.0)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))':
+  '@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.60.2)(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       deepmerge: 4.3.1
       magic-string: 1.4.5
       obug: 2.2.1
-      svelte: 5.60.0
+      svelte: 5.60.2
       vite: 8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1)
       vitefu: 1.1.3(vite@8.3.8(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
 
@@ -3383,9 +3383,9 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vercel/analytics@2.0.1(svelte@5.60.0)':
+  '@vercel/analytics@2.0.1(svelte@5.60.2)':
     optionalDependencies:
-      svelte: 5.60.0
+      svelte: 5.60.2
 
   '@volar/kit@2.4.28(typescript@6.0.3)':
     dependencies:
@@ -3570,15 +3570,15 @@ snapshots:
 
   bail@2.0.2: {}
 
-  bits-ui@2.22.0(@internationalized/date@3.12.4)(svelte@5.60.0):
+  bits-ui@2.22.0(@internationalized/date@3.12.4)(svelte@5.60.2):
     dependencies:
       '@floating-ui/core': 1.8.0
       '@floating-ui/dom': 1.8.0
       '@internationalized/date': 3.12.4
       esm-env: 1.2.2
-      runed: 0.35.1(svelte@5.60.0)
-      svelte: 5.60.0
-      svelte-toolbelt: 0.10.7(svelte@5.60.0)
+      runed: 0.35.1(svelte@5.60.2)
+      svelte: 5.60.2
+      svelte-toolbelt: 0.10.7(svelte@5.60.2)
       tabbable: 6.5.1
     transitivePeerDependencies:
       - '@sveltejs/kit'
@@ -3965,7 +3965,7 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3)(svelte@5.60.0):
+  oxfmt@0.81.0(@astrojs/compiler-rs@0.5.3)(svelte@5.60.2):
     dependencies:
       tinypool: 2.2.0
     optionalDependencies:
@@ -3989,7 +3989,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.81.0
       '@oxfmt/binding-win32-ia32-msvc': 0.81.0
       '@oxfmt/binding-win32-x64-msvc': 0.81.0
-      svelte: 5.60.0
+      svelte: 5.60.2
 
   oxlint-tsgolint@7.0.2009:
     optionalDependencies:
@@ -4143,12 +4143,12 @@ snapshots:
       '@rolldown/binding-win32-arm64-msvc': 1.3.4
       '@rolldown/binding-win32-x64-msvc': 1.3.4
 
-  runed@0.35.1(svelte@5.60.0):
+  runed@0.35.1(svelte@5.60.2):
     dependencies:
       dequal: 2.0.3
       esm-env: 1.2.2
       lz-string: 1.5.0
-      svelte: 5.60.0
+      svelte: 5.60.2
 
   satteri@0.11.7:
     dependencies:
@@ -4262,23 +4262,23 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  svelte-toolbelt@0.10.7(svelte@5.60.0):
+  svelte-toolbelt@0.10.7(svelte@5.60.2):
     dependencies:
       clsx: 2.1.1
-      runed: 0.35.1(svelte@5.60.0)
+      runed: 0.35.1(svelte@5.60.2)
       style-to-object: 1.0.14
-      svelte: 5.60.0
+      svelte: 5.60.2
     transitivePeerDependencies:
       - '@sveltejs/kit'
 
-  svelte2tsx@0.7.63(svelte@5.60.0)(typescript@6.0.3):
+  svelte2tsx@0.7.63(svelte@5.60.2)(typescript@6.0.3):
     dependencies:
       dedent-js: 1.0.1
       scule: 1.3.0
-      svelte: 5.60.0
+      svelte: 5.60.2
       typescript: 6.0.3
 
-  svelte@5.60.0:
+  svelte@5.60.2:
     dependencies:
       '@jridgewell/remapping': 2.3.5
       '@jridgewell/sourcemap-codec': 1.6.0
