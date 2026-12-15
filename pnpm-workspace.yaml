@@ -4,9 +4,9 @@ minimumReleaseAge: 0
 minimumReleaseAgeExcludePrune: true
 trustPolicy: "off"
 trustPolicyExcludePrune: true
-auditConfig:
+audit:
   # Unpatched static-build dependencies; scope and removal condition are in README.
-  ignoreGhsas:
+  ignore:
     - GHSA-gcqx-w48m-w2h4
     - GHSA-fc5q-39xc-vjpf
 allowBuilds:

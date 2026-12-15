@@ -43,14 +43,9 @@ const linkClass =
         column's links end on the same margin as the licence line below. Equal
         fractions left every column wider than its content, stranding the text
         mid-column with dead space at the right. */}
-    <div
-      class="grid grid-cols-2 gap-x-8 gap-y-10 pb-8 pt-12 md:grid-cols-3 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16"
-    >
+    <div class="grid grid-cols-2 gap-x-8 gap-y-10 pt-12 pb-8 md:grid-cols-3 lg:grid-cols-[1fr_auto_auto_auto] lg:gap-x-16">
       <div class="col-span-2 max-w-xs md:col-span-3 lg:col-span-1">
-        <a
-          href="/"
-          class="inline-flex items-center gap-2 text-[15px] font-semibold tracking-tight text-foreground"
-        >
+        <a href="/" class="inline-flex items-center gap-2 text-[15px] font-semibold tracking-tight text-foreground">
           <Logo class="h-6 w-auto" size={24} />
           Omicron <span class="text-muted-foreground">docs</span>
         </a>
@@ -59,48 +54,47 @@ const linkClass =
         </p>
       </div>
 
-      {
-        groups.map((group) => (
-          <nav aria-label={group.label}>
-            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
-              {group.label}
-            </p>
-            <ul class="mt-4 flex flex-col gap-3">
-              {group.links.map((link) => (
-                <li>
-                  <a
-                    href={link.href}
-                    class={linkClass}
-                    {...link.external ? { target: "_blank", rel: "noreferrer noopener" } : {}}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))
-      }
+      {groups.map((group) => (
+        <nav aria-label={group.label}>
+          <p class="text-xs font-semibold tracking-[0.14em] text-foreground uppercase">{group.label}</p>
+          <ul class="mt-4 flex flex-col gap-3">
+            {group.links.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class={linkClass}
+                  {...(link.external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
     </div>
 
     {/* Copyright and both licences gathered on one centred line, separated by
         dots — they are footer metadata about the same thing, so splitting them
         to opposite edges read as two unrelated statements. Wraps to two lines
         on narrow screens, still centred. */}
-    <p
-      class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pb-10 text-center text-xs text-muted-foreground"
-    >
+    <p class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pb-10 text-center text-xs text-muted-foreground">
       <span>&copy; {year} The JK Labs</span>
-      <span aria-hidden="true" class="hidden text-dark-40 sm:inline">&middot;</span>
+      <span aria-hidden="true" class="hidden text-dark-40 sm:inline">
+        &middot;
+      </span>
       <span class="inline-flex items-center gap-1.5">
         Code
         <a
           href="/reference/license/"
           class="text-foreground-alt underline decoration-dark-40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-          >AGPL-3.0-or-later</a
         >
+          AGPL-3.0-or-later
+        </a>
       </span>
-      <span aria-hidden="true" class="hidden text-dark-40 sm:inline">&middot;</span>
+      <span aria-hidden="true" class="hidden text-dark-40 sm:inline">
+        &middot;
+      </span>
       <span class="inline-flex items-center gap-1.5">
         Text
         <a
@@ -108,8 +102,9 @@ const linkClass =
           target="_blank"
           rel="license noreferrer noopener"
           class="text-foreground-alt underline decoration-dark-40 underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground"
-          >CC BY-SA 4.0</a
         >
+          CC BY-SA 4.0
+        </a>
       </span>
     </p>
   </div>
