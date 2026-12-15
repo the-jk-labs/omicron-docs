@@ -18,3 +18,4 @@ overrides:
   # Astro 7.4.5+'s bundler accepts the 2.0 betas, which @astrojs/check then loads and crashes on; every consumer takes 1.x.
   "@emnapi/core": "^1.11.3"
   "@emnapi/runtime": "^1.11.3"
+  css-what@>=2.0.0 <8.1.0: 8.1.0
