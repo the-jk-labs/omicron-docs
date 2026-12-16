@@ -49,8 +49,8 @@ importers:
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.4(@types/node@24.13.4)(jiti@2.7.0)(yaml@2.9.1))
       greenly:
-        specifier: 1.4.0
-        version: 1.4.0
+        specifier: 1.6.0
+        version: 1.6.0
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0(@astrojs/compiler-rs@0.6.0)(svelte@5.61.1)
@@ -1717,8 +1717,8 @@ packages:
   graceful-fs@4.2.12:
     resolution: {integrity: sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw==}
 
-  greenly@1.4.0:
-    resolution: {integrity: sha512-iQsbYV6+u4J43NayCMEN7edFZZshcXleKB8IMGdVr7xqZeKzUJdd+77CnpEVYBHGuDYfD+QxsaC2pxfGn9bRsg==}
+  greenly@1.6.0:
+    resolution: {integrity: sha512-wL46NJnieMLMiFyIDmdbsnKXUmCaY7dr3OesDGw01BTqvmnk9S61MBZpznobawdGj+Pv+gx64xYWHAG30vHMTw==}
     engines: {node: '>=22.18.0'}
     hasBin: true
 
@@ -3936,7 +3936,7 @@ snapshots:
 
   graceful-fs@4.2.12: {}
 
-  greenly@1.4.0:
+  greenly@1.6.0:
     dependencies:
       jiti: 2.7.0
 
