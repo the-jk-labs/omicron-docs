@@ -7,7 +7,6 @@
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro-check": "astro check",
     "check": "greenly",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
@@ -27,6 +26,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@astrojs/ts-content-mapper": "0.2.1",
     "@tailwindcss/vite": "4.3.5",
     "greenly": "1.6.0",
     "oxfmt": "0.83.0",
@@ -34,7 +34,7 @@
     "oxlint-tsgolint": "7.1.2000",
     "pagefind": "1.6.0",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=22.23.4"
