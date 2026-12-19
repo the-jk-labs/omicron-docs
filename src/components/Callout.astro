@@ -47,23 +47,21 @@ const heading = title ?? defaultTitles[type];
       class:list={["size-4 shrink-0", style.icon]}
       aria-hidden="true"
     >
-      {
-        type === "danger" || type === "warning" ? (
-          <>
-            <path d="M12 9v4M12 17h.01" />
-            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
-          </>
-        ) : (
-          <>
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 16v-4M12 8h.01" />
-          </>
-        )
-      }
+      {type === "danger" || type === "warning" ? (
+        <>
+          <path d="M12 9v4M12 17h.01" />
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+        </>
+      ) : (
+        <>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4M12 8h.01" />
+        </>
+      )}
     </svg>
     {heading}
   </p>
-  <div class="prose-docs mt-2 [&>*:first-child]:mt-0 [&_p]:text-[0.9rem]">
+  <div class="prose-docs mt-2 [&_p]:text-[0.9rem] [&>*:first-child]:mt-0">
     <slot />
   </div>
 </aside>
