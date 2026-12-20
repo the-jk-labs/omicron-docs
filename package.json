@@ -28,9 +28,9 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@tailwindcss/vite": "4.3.5",
-    "greenly": "1.4.0",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "greenly": "1.6.0",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "pagefind": "1.6.0",
     "tailwindcss": "4.3.5",
