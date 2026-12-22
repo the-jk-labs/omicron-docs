@@ -1,10 +1,10 @@
 ---
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import type { MarkdownHeading } from "astro";
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import Pager from "@/components/Pager.astro";
 import Sidebar from "@/components/Sidebar.svelte";
 import TableOfContents from "@/components/TableOfContents.astro";
-import Pager from "@/components/Pager.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 import { nav } from "@/lib/nav";
 
 interface Props {
@@ -41,24 +41,14 @@ const section = nav.find((s) => s.items.some((i) => i.slug === slug))?.label;
         data-pagefind-meta={`title:${title}${section ? `, section:${section}` : ""}`}
       >
         <header class="mb-8">
-          {
-            section && (
-              <p class="text-[13px] font-medium uppercase tracking-wide text-muted-foreground">
-                {section}
-              </p>
-            )
-          }
+          {section && <p class="text-[13px] font-medium tracking-wide text-muted-foreground uppercase">{section}</p>}
           <div class="mt-1.5 flex flex-wrap items-center gap-3">
-            <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-[2.125rem]">
-              {title}
-            </h1>
-            {
-              badge && (
-                <span class="rounded-input border border-border bg-muted px-2 py-0.5 text-xxs font-medium uppercase tracking-wide text-foreground-alt">
-                  {badge}
-                </span>
-              )
-            }
+            <h1 class="text-3xl font-bold tracking-tight text-foreground sm:text-[2.125rem]">{title}</h1>
+            {badge && (
+              <span class="rounded-input border border-border bg-muted px-2 py-0.5 text-xxs font-medium tracking-wide text-foreground-alt uppercase">
+                {badge}
+              </span>
+            )}
           </div>
           <p class="mt-3 text-base text-muted-foreground">{description}</p>
         </header>
@@ -78,7 +68,8 @@ const section = nav.find((s) => s.items.some((i) => i.slug === slug))?.label;
             class="text-foreground underline decoration-dark-40 underline-offset-4 hover:decoration-foreground"
           >
             Edit this page on GitHub
-          </a>.
+          </a>
+          .
         </p>
       </article>
     </main>
