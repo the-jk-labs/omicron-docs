@@ -10,34 +10,29 @@ interface Props {
 const headings = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
 ---
 
-{
-  headings.length > 0 && (
-    <nav aria-labelledby="toc-heading" class="text-sm">
-      <p
-        id="toc-heading"
-        class="mb-3 text-[13px] font-semibold uppercase tracking-wide text-foreground-alt"
-      >
-        On this page
-      </p>
-      <ul class="flex flex-col gap-1 border-l border-dark-10">
-        {headings.map((heading) => (
-          <li>
-            <a
-              href={`#${heading.slug}`}
-              data-toc-link
-              class:list={[
-                "-ml-px block border-l-2 border-transparent py-1 text-[13px] text-muted-foreground transition-colors hover:border-dark-40 hover:text-foreground",
-                heading.depth === 2 ? "pl-4" : "pl-7",
-              ]}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
-}
+{headings.length > 0 && (
+  <nav aria-labelledby="toc-heading" class="text-sm">
+    <p id="toc-heading" class="mb-3 text-[13px] font-semibold tracking-wide text-foreground-alt uppercase">
+      On this page
+    </p>
+    <ul class="flex flex-col gap-1 border-l border-dark-10">
+      {headings.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.slug}`}
+            data-toc-link
+            class:list={[
+              "-ml-px block border-l-2 border-transparent py-1 text-[13px] text-muted-foreground transition-colors hover:border-dark-40 hover:text-foreground",
+              heading.depth === 2 ? "pl-4" : "pl-7",
+            ]}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
 
 <script>
   // Highlight the heading currently in view. Plain DOM: this is decoration on

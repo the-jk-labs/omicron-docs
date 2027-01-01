@@ -1,13 +1,13 @@
 ---
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import "@/styles/app.css";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
 // The Latin subset is the only font every page needs immediately. Importing it
 // as a URL yields the same hashed asset the stylesheet references, so
 // preloading it starts the download with the CSS instead of after it — the
 // font is otherwise discovered only once the stylesheet has parsed.
 import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
 
 interface Props {
   title: string;
@@ -23,13 +23,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const {
-  title,
-  description,
-  currentSlug,
-  showFooter = true,
-  noindex = false,
-} = Astro.props;
+const { title, description, currentSlug, showFooter = true, noindex = false } = Astro.props;
 const siteTitle = title === "Omicron" ? "Omicron Documentation" : `${title} — Omicron Docs`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og-image.png", Astro.site);
@@ -113,9 +107,7 @@ const jsonLd = {
     <meta
       name="robots"
       content={
-        noindex
-          ? "noindex, follow"
-          : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
       }
     />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
@@ -154,9 +146,7 @@ const jsonLd = {
       (() => {
         try {
           const stored = localStorage.getItem("omicron-docs-theme");
-          const dark = stored
-            ? stored === "dark"
-            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.classList.toggle("dark", dark);
         } catch {
           /* storage unavailable — fall back to the light default */
@@ -165,14 +155,14 @@ const jsonLd = {
     </script>
     {/* Vercel Web Analytics */}
     <script>
-      import { inject } from '@vercel/analytics';
+      import { inject } from "@vercel/analytics";
       inject();
     </script>
   </head>
   <body class="flex min-h-full flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-60 focus:rounded-input focus:border focus:border-border-input focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:text-foreground"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-60 focus:rounded-input focus:border focus:border-border-input focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:text-foreground"
     >
       Skip to content
     </a>

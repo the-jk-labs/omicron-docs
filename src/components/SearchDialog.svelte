@@ -108,7 +108,8 @@
       class="size-4 shrink-0"
       aria-hidden="true"
     >
-      <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+      <circle cx="11" cy="11" r="8" />
+      <path d="m21 21-4.3-4.3" />
     </svg>
     <span class="hidden flex-1 text-left sm:inline">Search docs</span>
     <kbd
@@ -138,7 +139,8 @@
           class="size-4 shrink-0 text-muted-foreground"
           aria-hidden="true"
         >
-          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
         </svg>
         <!-- svelte-ignore a11y_autofocus -->
         <input
