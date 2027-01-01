@@ -17,9 +17,9 @@
     "@astrojs/mdx": "8.2.1",
     "@astrojs/sitemap": "3.7.8",
     "@astrojs/svelte": "9.1.7",
-    "@fontsource-variable/inter": "6.0.2",
+    "@fontsource-variable/inter": "6.0.3",
     "@vercel/analytics": "2.0.1",
-    "astro": "7.5.5",
+    "astro": "7.5.8",
     "bits-ui": "2.24.5",
     "svelte": "5.64.0",
     "zod": "4.6.7"
